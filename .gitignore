@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-verify/
+*.tmp.*
+shots.tmp.d/
+.env*
+coverage/
+test-artifacts/
+.idea/

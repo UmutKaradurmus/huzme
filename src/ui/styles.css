@@ -1,0 +1,101 @@
+.hz-ui{--gold:#e6c594;--sand:#eef1f8;--dim:#a9b2c6;--ink:#14161d;position:fixed;inset:0;color:var(--sand);font:16px/1.45 "Avenir Next","SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,Roboto,sans-serif;pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.hz-ui [hidden]{display:none!important}
+.hz-ui *{box-sizing:border-box;margin:0}
+.hz-ui h1,.hz-ui h2,.hz-ui h3,.hz-title,.hz-btn strong,.hz-score,.hz-toast{font-family:"Avenir Next","SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,Roboto,sans-serif}
+.hz-btn{pointer-events:auto;font:inherit;color:var(--sand);min-height:48px;padding:10px 18px;border:1px solid rgba(214,223,245,.16);border-radius:16px;background:rgba(24,29,43,.78);cursor:pointer;touch-action:manipulation;transition:background .15s,border-color .15s,transform .1s}
+.hz-btn:hover{background:rgba(42,50,72,.92);border-color:rgba(230,197,148,.7)}
+.hz-btn:active{transform:scale(.98)}
+.hz-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hz-btn:disabled{opacity:.45;cursor:default}
+.hz-primary{background:linear-gradient(100deg,#fff3dc,#e9c48d);color:var(--ink);border-color:transparent;font-weight:600;box-shadow:0 8px 30px rgba(233,196,141,.22)}
+.hz-primary:hover{background:linear-gradient(100deg,#fff,#f3d5a6);border-color:transparent}
+.hz-icon{display:inline-block;width:24px;height:24px;flex:none}
+.hz-icon svg,.hz-star svg{display:block;width:100%;height:100%}
+
+.hz-hud{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+.hz-top{display:flex;align-items:center;gap:12px;width:100%;max-width:760px;margin:0 auto;text-shadow:0 1px 3px #000}
+.hz-square{width:48px;height:48px;padding:11px}
+.hz-heading{flex:1;min-width:0}
+.hz-title{display:block;font-size:17px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.hz-status{text-align:right;white-space:pre-line;font-size:14px;line-height:1.35;font-variant-numeric:tabular-nums;color:var(--sand)}
+.hz-oil{height:6px;margin-top:7px;border-radius:3px;background:rgba(214,223,245,.16);overflow:hidden}
+.hz-oil i{display:block;height:100%;background:linear-gradient(90deg,#e2a45c,#fff0d2);border-radius:3px;transition:width .25s linear}
+.hz-low i{background:#ff5b35}
+.hz-low{animation:hz-pulse 1s infinite}
+@keyframes hz-pulse{50%{box-shadow:0 0 14px #ff5b35}}
+.hz-bottom{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.hz-tip{max-width:520px;padding:9px 16px;border-radius:14px;background:rgba(14,18,28,.84);border:1px solid rgba(214,223,245,.12);text-align:center;font-size:15px}
+.hz-tools{display:flex;gap:10px}
+.hz-tool{display:flex;align-items:center;gap:8px;font-size:15px;padding:8px 16px}
+.hz-tool .hz-icon{width:20px;height:20px}
+.hz-toast{position:absolute;left:0;right:0;top:42%;display:flex;flex-direction:column;align-items:center;font-size:22px;line-height:1.25;color:#fff;text-shadow:0 2px 18px #000,0 0 4px #000;opacity:0;transform:translateY(16px);transition:opacity .25s,transform .4s}
+.hz-toast strong{font-size:54px;font-weight:300}
+.hz-show{opacity:1;transform:none}
+
+.hz-panel{position:absolute;inset:0;display:flex;overflow-y:auto;pointer-events:auto;overscroll-behavior:contain;background:rgba(8,10,17,.55);padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+[data-screen=menu] .hz-panel{background:linear-gradient(rgba(8,10,17,.1),rgba(8,10,17,.62) 40%,rgba(8,10,17,.75))}
+[data-screen=result] .hz-panel{background:linear-gradient(rgba(8,10,17,0),rgba(8,10,17,.5))}
+/* Low on the screen: the lit hall above is the reward. */
+.hz-box.hz-result{margin-bottom:0}
+.hz-hide-hall .hz-panel{background:#0b0e16}
+.hz-box{margin:auto;width:100%;max-width:400px;display:flex;flex-direction:column;align-items:stretch;gap:12px;text-align:center}
+.hz-levels,.hz-box{animation:hz-in .3s ease-out}
+@keyframes hz-in{from{opacity:0;transform:translateY(10px)}}
+.hz-paused,.hz-result,.hz-helpbox,.hz-box.hz-levels,.hz-crashed,.hz-unsupported{background:rgba(15,19,30,.8);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(214,223,245,.14);border-radius:26px;padding:26px 22px 22px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.hz-box h2{font-size:29px;font-weight:350;line-height:1.15;color:#fff}
+.hz-logo{font-size:clamp(52px,16.5vw,88px);line-height:1;font-weight:200;letter-spacing:.2em;margin-right:-.2em!important;color:#fff;text-shadow:0 0 34px rgba(255,214,160,.55),0 0 90px rgba(120,160,255,.35)}
+.hz-tagline{font-size:16px;margin-bottom:14px!important;color:#d5dbea;text-shadow:0 1px 8px #000}
+.hz-modes{display:flex;flex-direction:column;gap:10px}
+.hz-modes .hz-btn{display:flex;flex-direction:column;align-items:center;padding:11px 16px;min-height:66px}
+.hz-btn strong{font-size:18px;font-weight:600;line-height:1.3}
+.hz-btn small{font-size:14px;color:var(--dim);font-weight:400}
+.hz-primary small{color:#514a40}
+.hz-settings{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.hz-chip{min-height:46px;padding:6px 14px;font-size:14px;border-radius:23px}
+.hz-row{display:flex;gap:10px}
+.hz-row .hz-btn{flex:1}
+.hz-over{font-size:15px;color:var(--dim)}
+.hz-note{font-size:15px;color:var(--dim)}
+.hz-score{font-size:20px;color:var(--gold)}
+.hz-score strong{font-size:60px;font-weight:200;line-height:1.05;color:#fff}
+.hz-record{color:#8ff0cf;font-weight:600}
+.hz-facts{display:flex;justify-content:space-around;padding:0}
+.hz-facts dt{font-size:13px;color:var(--dim)}
+.hz-facts dd{font-size:20px;font-variant-numeric:tabular-nums}
+.hz-stars{display:flex;justify-content:center;gap:2px;min-height:11px}
+.hz-star{width:11px;height:11px;color:rgba(214,223,245,.2)}
+.hz-star.on{color:#ffd9a0}
+.hz-result .hz-stars{gap:12px;padding:4px 0}
+.hz-result .hz-star{width:46px;height:46px}
+.hz-result .hz-star.on{filter:drop-shadow(0 0 12px rgba(255,200,130,.7));animation:hz-star .5s backwards cubic-bezier(.2,1.6,.4,1)}
+.hz-result .hz-star:nth-child(2){animation-delay:.15s}
+.hz-result .hz-star:nth-child(3){animation-delay:.3s}
+@keyframes hz-star{from{opacity:0;transform:scale(.2) rotate(-90deg)}}
+.hz-box.hz-levels{max-width:760px}
+.hz-chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px 24px}
+.hz-chapters h3{font-size:15px;font-weight:500;color:var(--gold);margin-bottom:6px}
+.hz-chapters .hz-levels{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;animation:none}
+.hz-level{padding:5px 0;border-radius:13px;min-height:50px;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.hz-level .hz-icon{width:17px;height:17px}
+.hz-done{background:rgba(56,66,94,.8)}
+.hz-current{border-color:var(--gold);box-shadow:0 0 18px rgba(230,197,148,.35)}
+.hz-helpbox{max-width:620px}
+.hz-help{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 22px;text-align:left;font-size:15px}
+.hz-help p{display:flex;gap:12px;align-items:flex-start}
+.hz-help .hz-icon{width:32px;height:32px}
+.hz-help .hz-plain{color:var(--dim)}
+.hz-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hz-calm *,.hz-calm{animation:none!important;transition:none!important}
+@media (max-height:540px) and (min-aspect-ratio:3/2){
+ .hz-logo{font-size:44px}
+ .hz-menu{max-width:680px;gap:8px}.hz-tagline{margin-bottom:0!important}
+ .hz-modes{flex-direction:row}.hz-modes .hz-btn{flex:1}
+ .hz-result .hz-star{width:32px;height:32px}
+ .hz-bottom{flex-direction:row;justify-content:space-between;align-items:flex-end}
+ /* The hall stands in the middle; texts stay beside it. */
+ .hz-title{max-width:calc(50vw - 46vh - 74px);white-space:normal}
+ .hz-oil{max-width:calc(50vw - 46vh - 74px)}
+ .hz-status{max-width:calc(50vw - 46vh - 14px)}
+ .hz-top{max-width:none}
+ .hz-tip{max-width:calc(50vw - 46vh - 14px);font-size:14px;padding:7px 10px}.hz-tools{flex-direction:column;margin-left:auto}
+}
